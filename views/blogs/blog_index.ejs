@@ -1,0 +1,33 @@
+<html lang="es">
+
+<%- include ('../partials/head.ejs') %>
+
+<body>
+   <%- include ('../partials/nav.ejs') %>
+      <!-- COLUMNA IZQUIERDA: BLOGS -->
+      <div class="blogs blogs-column">
+        <h2>Todos los blogs</h2>
+    
+        <% if (blogs && blogs.length > 0) { %>
+            <% blogs.forEach(blog=> { %>
+            <a class="single" href="/blogs/editar/<%= blog._id %>">
+                <h3 class="title"> <%= blog.title %>  </h3>
+                <p class="snippet"> <%= blog.snippet %> </p>
+                <form action="/blogs/<%= blog._id %>?_method=DELETE" method="POST">
+                    <button type="submit" onclick="return confirm ('¿Estás seguro que quieres eliminar?')" title="Eliminar">
+                      <img src="/images/bin.svg" height="20px" width="20px" >
+                    </button>
+                </form>
+            </a>
+            <% }) %>
+        <% } else { %>
+            <p>No hay blogs disponibles</p>
+        <% } %>
+      </div>
+
+
+    </div>
+
+    <%- include ('../partials/footer.ejs') %>
+</body>
+</html>

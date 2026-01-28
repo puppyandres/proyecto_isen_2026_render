@@ -1,0 +1,58 @@
+<html lang="es">
+
+<%- include ('../partials/head.ejs') %>
+
+<body>
+  <%- include ('../partials/nav.ejs') %>
+
+  <div class="details content edit-user">
+    <h2>Editar Usuario</h2>
+
+    <!-- FORMULARIO PARA EDITAR -->
+    <form action="/users/editar/<%= users._id %>" method="POST" enctype="multipart/form-data">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required value="<%= users.nombre %>">
+
+      <label for="apellido">Apellido:</label>
+      <input type="text" id="apellido" name="apellido" required value="<%= users.apellido %>">
+
+      <label for="sexo">Sexo:</label>
+      <select id="sexo" name="sexo" required>
+        <option value="hombre" <%= users.sexo === 'hombre' ? 'selected' : '' %>>Hombre</option>
+        <option value="mujer" <%= users.sexo === 'mujer' ? 'selected' : '' %>>Mujer</option>
+        <option value="no binario" <%= users.sexo === 'no binario' ? 'selected' : '' %>>No binario</option>
+        <option value="trans" <%= users.sexo === 'trans' ? 'selected' : '' %>>Trans</option>
+        <option value="otros" <%= users.sexo === 'otros' ? 'selected' : '' %>>Otros</option>
+      </select>
+
+      <label for="fechaNacimiento">Fecha de nacimiento:</label>
+      <input type="date" id="fechaNacimiento" name="fechaNacimiento" required value="<%= users.fechaNacimiento %>">
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required value="<%= users.email %>">
+
+      <label for="password">Contraseña:</label>
+      <input type="password" id="password" name="password" required placeholder="Nueva contraseña">
+
+      <% if (users.imagenPerfil) { %>
+    <p>Foto actual:</p>
+    <img src="<%= users.imagenPerfil %>" alt="Foto de <%= users.nombre %>" class="user-avatar">
+  <% } %>
+
+  <label for="imagenPerfil">Cambiar imagen de perfil:</label>
+  <input type="file" id="imagenPerfil" name="imagenPerfil" accept="image/*">
+
+      <button type="submit">Guardar cambios</button>
+    </form>
+
+    <!-- FORMULARIO PARA ELIMINAR -->
+    <form action="/users/editar/<%= users._id %>?_method=DELETE" method="POST">
+      <button type="submit" onclick="return confirm('¿Estás seguro que quieres eliminar este usuario?')" title="Eliminar usuario">
+        <img src="/images/bin.svg" height="20px" width="20px">
+      </button>
+    </form>
+  </div>
+
+  <%- include ('../partials/footer.ejs') %>
+</body>
+</html>

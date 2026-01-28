@@ -1,0 +1,43 @@
+<html lang="es">
+
+<%- include ('../partials/head.ejs') %>
+
+<body>
+   <%- include ('../partials/nav.ejs') %>
+
+    <div class="content two-columns">
+      
+      <!-- COLUMNA IZQUIERDA: BLOGS -->
+      <div class="blogs blogs-column">
+  <h2>Usuarios</h2>
+
+  <% if (users && users.length > 0) { %>
+    <ul class="users-list">
+      <% users.forEach(function(user) { %>
+        <li class="user-item">
+          <a href="/users/editar/<%= user._id %>">
+            <h3><%= user.nombre %> <%= user.apellido %></h3>
+            <p>Fecha de nacimiento: <%= user.fechaNacimiento %></p>
+            <p>Email: <%= user.email %></p>
+
+            <% if (user.imagenPerfil) { %>
+              <img
+                src="<%= user.imagenPerfil %>"
+                alt="Foto de <%= user.nombre %>"
+                class="user-avatar"
+              >
+            <% } %>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p>No hay usuarios disponibles</p>
+  <% } %>
+</div>
+
+    </div>
+
+    <%- include ('../partials/footer.ejs') %>
+</body>
+</html>

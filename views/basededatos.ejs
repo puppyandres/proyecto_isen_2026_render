@@ -1,0 +1,34 @@
+<html lang="es">
+    <%- include ('./partials/head.ejs') %>
+<body>
+    <%- include ('./partials/nav.ejs') %>
+
+    <div class="basededatos-header">
+        <h1>Base de datos de blogs</h1>
+    </div>
+    <table class="basededatos-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Snippet</th>
+                <th>Fecha de creación</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% blogs.forEach(blog => { %>
+                <tr>
+                    <td><%= blog._id %></td>
+                    <td><%= blog.title %></td>
+                    <td><%= blog.snippet %></td>
+                    <td><%= blog.createdAt ? blog.createdAt.toLocaleDateString('es-ES') : 'no disponible' %></td>
+                </tr>
+            <% }) %>
+            </tbody>
+    </table>
+    <div class="basededatos-logout">
+        <a href="/logout">cerrar sesión</a>
+    </div>
+    <%- include ('./partials/footer.ejs') %>
+</body>
+</html>

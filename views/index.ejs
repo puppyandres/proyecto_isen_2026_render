@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<%- include('./partials/head.ejs') %>
+
+<body>
+  <%- include('./partials/nav.ejs') %>
+  <div class="content two-columns">
+
+    <!-- COLUMNA IZQUIERDA: BLOGS -->
+    <div class="blogs blogs-column">
+      <h2>Todos los blogs</h2>
+
+      <% if (blogs && blogs.length > 0) { %>
+        <% blogs.forEach(blog => { %>
+
+          <div class="single">
+
+            <a href="/blogs/editar/<%= blog._id %>">
+              <h3 class="title"><%= blog.title %></h3>
+              <p class="snippet"><%= blog.snippet %></p>
+            </a>
+
+            <form action="/blogs/<%= blog._id %>?_method=DELETE" method="POST">
+              <button
+                type="submit"
+                onclick="return confirm('¿Estás seguro que quieres eliminar?')"
+                title="Eliminar">
+                <img src="/images/bin.svg" height="20" width="20">
+              </button>
+            </form>
+
+          </div>
+
+        <% }) %>
+      <% } else { %>
+        <p>No hay blogs disponibles</p>
+      <% } %>
+    </div>
+
+    <!-- COLUMNA DERECHA: USUARIOS -->
+    <div class="users users-column">
+      <h2>Usuarios</h2>
+
+      <% if (users && users.length > 0) { %>
+        <% users.forEach(user => { %>
+
+          <div class="user-card">
+
+            <a href="/users/editar/<%= user._id %>">
+              <h3><%= user.nombre %> <%= user.apellido %></h3>
+
+              <p>
+                Fecha de nacimiento:
+                <%= new Date(user.fechaNacimiento).toLocaleDateString('es-ES', {
+                  day: '2-digit',
+                  month: '2-digit',
+                  year: 'numeric'
+                }) %>
+              </p>
+
+              <p>Email: <%= user.email %></p>
+
+              <% if (user.imagenPerfil) { %>
+                <img
+                  src="<%= user.imagenPerfil %>"
+                  alt="Foto de <%= user.nombre %>"
+                  class="user-avatar">
+              <% } %>
+            </a>
+
+            <form action="/users/<%= user._id %>?_method=DELETE" method="POST">
+              <button
+                type="submit"
+                onclick="return confirm('¿Estás seguro que quieres eliminar?')"
+                title="Eliminar">
+                <img src="/images/bin.svg" height="20" width="20">
+              </button>
+            </form>
+
+          </div>
+
+        <% }) %>
+      <% } else { %>
+        <p>No hay usuarios disponibles</p>
+      <% } %>
+    </div>
+
+  </div>
+
+  <%- include('./partials/footer.ejs') %>
+</body>
+</html>

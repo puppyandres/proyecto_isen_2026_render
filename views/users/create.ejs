@@ -1,0 +1,51 @@
+<html lang="es">
+
+<%- include ('../partials/head.ejs') %>
+
+<body>
+  <%- include ('../partials/nav.ejs') %>
+
+  <div class="create-user content">
+    <h2>Crear nuevo usuario</h2>
+
+    <form action="/users/create" method="POST" enctype="multipart/form-data">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="apellido">Apellido:</label>
+      <input type="text" id="apellido" name="apellido" required>
+
+      <label for="sexo">Sexo:</label>
+      <select id="sexo" name="sexo" required>
+        <option value="">Selecciona...</option>
+        <option value="hombre">Hombre</option>
+        <option value="mujer">Mujer</option>
+        <option value="no binario">No binario</option>
+        <option value="trans">Trans</option>
+        <option value="otros">Otros</option>
+      </select>
+
+      <label for="fechaNacimiento">Fecha de nacimiento:</label>
+      <input type="date" id="fechaNacimiento" name="fechaNacimiento" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="password">Contraseña:</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        required
+      >
+
+      <label for="imagenPerfil">Imagen de perfil:</label>
+      <input type="file" id="imagenPerfil" name="imagenPerfil" accept="image/*" required>
+
+      <button type="submit">Crear usuario</button>
+    </form>
+  </div>
+
+  <%- include ('../partials/footer.ejs') %>
+</body>
+</html>
